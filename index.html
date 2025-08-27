@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Click the Button Game</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 40px;
+      background: #f0f8ff;
+    }
+    .container {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      max-width: 400px;
+      margin: auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    button {
+      font-size: 18px;
+      padding: 10px 20px;
+      margin: 10px;
+      cursor: pointer;
+      border-radius: 5px;
+      border: 2px solid #007BFF;
+      background-color: #007BFF;
+      color: white;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Click the Button Game</h1>
+    <p>Time left: <span id="time">10</span> seconds</p>
+    <button id="click-btn">Click me!</button>
+    <p>Your score: <span id="score">0</span></p>
+    <button id="restart-btn" style="display:none;">Restart Game</button>
+  </div>
+  <script>
+    let timeLeft = 10;
+    let score = 0;
+    let timer;
+
+    const timeEl = document.getElementById('time');
+    const scoreEl = document.getElementById('score');
+    const clickBtn = document.getElementById('click-btn');
+    const restartBtn = document.getElementById('restart-btn');
+
+    function startGame() {
+      score = 0;
+      timeLeft = 10;
+      scoreEl.textContent = score;
+      timeEl.textContent = timeLeft;
+      clickBtn.disabled = false;
+      restartBtn.style.display = 'none';
+
+      timer = setInterval(() => {
+        timeLeft--;
+        timeEl.textContent = timeLeft;
+        if (timeLeft === 0) {
+          endGame();
+        }
+      }, 1000);
+    }
+
+    function endGame() {
+      clearInterval(timer);
+      clickBtn.disabled = true;
+      restartBtn.style.display = 'inline-block';
+      alert(`Time's up! Your final score is ${score}.`);
+    }
+
+    clickBtn.addEventListener('click', () => {
+      if (timeLeft > 0) {
+        score++;
+        scoreEl.textContent = score;
+      }
+    });
+
+    restartBtn.addEventListener('click', startGame);
+
+    // Start the game automatically on page load
+    startGame();
+  </script>
+</body>
+</html>
